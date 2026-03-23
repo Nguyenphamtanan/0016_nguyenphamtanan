@@ -1,0 +1,26 @@
+package com.example.nguyenphamtanan.entity;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.HashSet;
+import java.util.Set;
+
+@Entity
+@Table(name = "roles")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Role {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "role_id")
+    private Long id;
+
+    @Column(name = "name", nullable = false, unique = true, length = 20)
+    private String name;
+
+    @ManyToMany(mappedBy = "roles")
+    private Set<Student> students = new HashSet<>();
+}
